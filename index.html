@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⛷️</text></svg>">
+    <title>bearski</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html, body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
+      canvas {
+        display: block;
+      }
+      #ui-overlay {
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        color: white;
+        font-family: monospace;
+        font-size: 14px;
+        text-shadow: 1px 1px 2px black;
+        pointer-events: none;
+        z-index: 100;
+      }
+      #compass {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 8px;
+        font-size: 16px;
+        font-weight: bold;
+      }
+      .compass-dir {
+        opacity: 0.3;
+        min-width: 24px;
+        text-align: center;
+      }
+      .compass-dir.active {
+        opacity: 1;
+        color: #ffdd00;
+        text-shadow: 0 0 10px #ffdd00, 1px 1px 2px black;
+      }
+      #crash-screen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.7);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        color: white;
+        font-family: sans-serif;
+        z-index: 200;
+      }
+      #crash-screen h1 {
+        font-size: 48px;
+        margin-bottom: 20px;
+      }
+      #crash-screen p {
+        font-size: 24px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ui-overlay">
+      <div id="compass">
+        <span class="compass-dir">N</span>
+        <span class="compass-dir">NE</span>
+        <span class="compass-dir">E</span>
+        <span class="compass-dir">SE</span>
+        <span class="compass-dir">S</span>
+        <span class="compass-dir">SW</span>
+        <span class="compass-dir">W</span>
+        <span class="compass-dir">NW</span>
+      </div>
+      <div id="heading">Heading: S</div>
+      <div id="speed">Speed: 0 m/s</div>
+      <div id="distance">Distance: 0.00 km</div>
+      <div id="controls">
+        <br>Controls:<br>
+        W or Up - Accelerate<br>
+        A/D or Left/Right - Steer<br>
+        Space - Jump<br>
+        R - Reset
+      </div>
+    </div>
+    <div id="crash-screen">
+      <h1>CRASHED!</h1>
+      <p>Press R to restart</p>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
